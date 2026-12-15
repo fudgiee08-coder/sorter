@@ -16,7 +16,9 @@ jobs:
       - run: |
           cd RobloxSorter
           echo "android.useAndroidX=true" > gradle.properties
-          gradle assembleDebug
+          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> gradle.properties
+          echo "kotlin.daemon.jvmargs=-Xmx2g" >> gradle.properties
+          gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
